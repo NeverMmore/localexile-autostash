@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Build with ../build.ps1, or: dotnet build -c Release -p:LocalExileDir=<your LocalExile folder> -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>autostash.Client</AssemblyName>
+    <RootNamespace>AutoStash</RootNamespace>
+    <Version>1.1.1</Version>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <DebugType>none</DebugType>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=/autostash</PathMap>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <LocalExileDir Condition="'$(LocalExileDir)' == ''">$(LOCALEXILE_DIR)</LocalExileDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(LocalExileDir)/Client/nativemods-host/LocalExile.Client.Sdk.dll" Private="false" />
+  </ItemGroup>
+  <Target Name="NeedsLocalExile" BeforeTargets="ResolveAssemblyReferences" Condition="!Exists('$(LocalExileDir)/Client/nativemods-host/LocalExile.Client.Sdk.dll')">
+    <Error Text="Set LocalExileDir (or the LOCALEXILE_DIR environment variable) to a LocalExile folder with the LECE client extender installed." />
+  </Target>
+</Project>

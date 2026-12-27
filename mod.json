@@ -1,0 +1,37 @@
+{
+  "id": "autostash",
+  "name": "Auto Stash",
+  "description": "Currency, fragments and divination cards you pick up go straight to your stash, with a small icon and count list at the side of the screen (LECE).",
+  "author": "NeverMmore",
+  "version": "1.1.1",
+  "compatibleClientVersions": [
+    "0.10.0-beta"
+  ],
+  "kind": "feature",
+  "depends": [
+    "Game"
+  ],
+  "nativeClient": {
+    "required": false,
+    "sdkVersionRange": ">=1.6.0 <2.0.0",
+    "supportedBuilds": [
+      "3.29.3d",
+      "3.29.3c"
+    ],
+    "assembly": "autostash.Client.dll",
+    "overlays": [],
+    "replaces": [],
+    "rawAccess": false,
+    "customOpcodes": [],
+    "gealBuiltins": [],
+    "customControls": [],
+    "contentRegistries": [],
+    "serverHalf": {
+      "id": "autostash",
+      "minVersion": "1.1.0",
+      "supportsGracefulFallback": true,
+      "channelName": "autostash"
+    }
+  },
+  "enabled": true
+}

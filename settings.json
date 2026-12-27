@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "settings": {
+    "enabled": { "type": "bool", "default": true, "label": "Stash picked-up items / 拾取后自动进仓库" },
+    "kinds": {
+      "type": "choices",
+      "default": [ "currency", "shards", "essences", "splinters", "delve", "oils", "catalysts", "delirium", "expedition", "scarabs", "fragments", "invitations", "cards" ],
+      "options": [
+        { "value": "currency", "label": "Currency, mod orbs included / 普通通货（含模组新 orb）" },
+        { "value": "shards", "label": "Currency shards / 通货碎片" },
+        { "value": "essences", "label": "Essences / 精髓" },
+        { "value": "splinters", "label": "Splinters / 裂片" },
+        { "value": "delve", "label": "Fossils and resonators / 化石和共鸣器" },
+        { "value": "oils", "label": "Oils / 圣油" },
+        { "value": "catalysts", "label": "Catalysts / 催化剂" },
+        { "value": "delirium", "label": "Delirium orbs / 谵妄玉" },
+        { "value": "expedition", "label": "Expedition artifacts / 探险文物" },
+        { "value": "scarabs", "label": "Scarabs / 圣甲虫" },
+        { "value": "fragments", "label": "Map fragments and breachstones / 地图碎片和裂隙石" },
+        { "value": "invitations", "label": "Invitations and other map items / 邀请函和其他地图物品" },
+        { "value": "cards", "label": "Divination cards and stacked decks / 命运卡（含未知命运卡堆）" }
+      ],
+      "label": "Kinds to stash / 哪些种类进仓库",
+      "description": "Unticked kinds stay in the inventory. / 没勾的种类照常留在背包里。"
+    },
+    "overflow": { "type": "bool", "default": true, "label": "Use ordinary tabs as well / 专用页放不下时用普通页", "description": "When off, items without a slot in a special tab (most mod orbs, for example) stay in the inventory. / 关掉后，没有专用格子的物品（例如多数模组 orb）留在背包里。" },
+    "keep": { "type": "list", "default": [ "Scroll of Wisdom", "Portal Scroll" ], "item": { "type": "text", "minLength": 1, "maxLength": 100 }, "label": "Always keep in the inventory / 始终留在背包的物品", "description": "Full English item names, one per line. / 填英文全名，一行一个。" },
+    "show": {
+      "type": "choice",
+      "default": "all",
+      "options": [
+        { "value": "all", "label": "Everything picked up / 捡到的所有物品" },
+        { "value": "stashed", "label": "Only what was stashed / 只显示进了仓库的" },
+        { "value": "off", "label": "Off / 不显示" }
+      ],
+      "label": "Pickup list on screen / 画面旁的拾取记录",
+      "description": "Icon and count at the side of the screen (needs LECE). An orange count means the stash had no room and the item is still in the inventory. / 在画面边上显示图标和数量（需要 LECE）。数量变橙色表示仓库放不下，东西还在背包里。"
+    },
+    "side": {
+      "type": "choice",
+      "default": "right",
+      "options": [ { "value": "right", "label": "Right / 右边" }, { "value": "left", "label": "Left / 左边" } ],
+      "label": "Side of the screen / 显示在哪一边"
+    },
+    "height": { "type": "integer", "default": 40, "min": 5, "max": 90, "step": 5, "unit": "%", "label": "Distance from the top / 离画面顶部的距离" },
+    "iconSize": { "type": "integer", "default": 40, "min": 20, "max": 96, "step": 4, "label": "Icon size / 图标大小", "description": "Pixels at 1080p; scales with the resolution. / 1080p 下的像素，其他分辨率按比例缩放。" },
+    "seconds": { "type": "integer", "default": 6, "min": 2, "max": 60, "unit": "s", "label": "Time shown / 每条显示多久" }
+  }
+}
