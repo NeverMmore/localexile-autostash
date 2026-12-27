@@ -45,15 +45,44 @@ and time. The same from chat:
 | `/autostash show all` / `stashed` / `off` | What the list shows |
 | `/autostash keep <item name>` / `unkeep <item name>` | Always keep an item in the inventory, or stop doing so |
 
+## Pets: stash what Pet Loot collects
+
+[Pet Loot](https://github.com/LocalExile/LocalExile-Mods/tree/main/mods/petloot) does not tell other mods what a pet picked
+up, so by default those items stay in your inventory. This repository has a copy of its script with that one change:
+[petloot-patch/PetLootMod.cs](petloot-patch/PetLootMod.cs), for Pet Loot **1.4.3**.
+
+1. In Waypoint, install **Pet Loot** and **Auto Stash** and turn both on.
+2. Open [PetLootMod.cs](petloot-patch/PetLootMod.cs) and press **Download raw file** (the arrow at the top right of the code).
+3. In your LocalExile folder, open `Mods\Binaries\petloot\`. Copy the `PetLootMod.cs` there to a place
+   outside this folder (two copies in it break the mod), then replace it with the downloaded one.
+4. A running server reloads it within a second; otherwise it loads at the next start. In game, `/mod` should list `petloot`
+   without an error.
+5. Choose what the pet collects in Pet Loot's settings. By default it takes gold and common currency only. Turn on **All
+   stackable currency**, **Stackable divination cards** and **Stackable map fragments** for the rest. A character that already
+   has an entry under **Character profiles** uses the switches in that entry instead.
+
+**Undo:** put your copy back, or reinstall Pet Loot in Waypoint.
+
+**Pet Loot updates** replace the file, so repeat step 3 afterwards. If the new version is not 1.4.3, do not copy this file over
+it. Change the new `PetLootMod.cs` by hand instead: find
+
+```csharp
+            if (pickup is not null)
+                await Game.SendPickup(player, drop.Id, pickup);
+```
+
+and make it
+
+```csharp
+            if (pickup is not null)
+            {
+                await Game.SendPickup(player, drop.Id, pickup);
+                if (pickup.Quantity > 0) await GameEvents.RunGroundItemPicked(player, drop.Item.Item, pickup.Quantity);
+            }
+```
+
 ## Known limits
 
-- **Pet Loot:** items collected by a pet stay in the inventory, because `petloot` (1.4.3 and 1.5.0) does not tell other mods
-  about its pickups. One added line in `PetLootMod.cs` fixes that, right after `await Game.SendPickup(player, drop.Id, pickup);`
-  (put both lines in braces, as they follow an `if`). An update of Pet Loot removes the change again.
-
-  ```csharp
-  if (pickup.Quantity > 0) await GameEvents.RunGroundItemPicked(player, drop.Item.Item, pickup.Quantity);
-  ```
 - **Testing so far:** checked offline against the 0.10.0-beta server code with a test save. Please report anything odd in
   Issues.
 
@@ -79,9 +108,26 @@ This writes `dist/autostash-<version>.zip`.
 - **需要：** LocalExile 0.10.0-beta。画面旁的列表还需要 LECE 1.6.0 以上（客户端 3.29.3c 或 3.29.3d），没有 LECE 时仍会进仓库，只是没有列表。
 - **安装：** 在 Waypoint 的 Browse 里安装，或从 Releases 下载 zip，解压后用 Waypoint 安装该文件夹。装完重启游戏。
 - **设置：** 在 Waypoint 的模组设置页，也可以用上表的 `/autostash` 命令。`/autostash test` 会显示几个示例图标，不会增加物品。
-- **宠物拾取：** Pet Loot（1.4.3 和 1.5.0）不会把它的拾取告诉其他模组，所以宠物捡的东西留在背包。按上面 Known limits 里的说明加一行即可，Pet Loot 更新后要重新加。
+- **宠物拾取：** 宠物捡的东西默认留在背包，要进仓库请看下面的安装方法。
 - **测试情况：** 目前只用测试存档对着 0.10.0-beta 的服务器代码离线测过，有问题请提 Issue。
+
+### 宠物捡的东西也进仓库
+
+[Pet Loot](https://github.com/LocalExile/LocalExile-Mods/tree/main/mods/petloot) 不会告诉其他模组宠物捡了什么，所以默认留在背包。本仓库附带一份改好的脚本
+[petloot-patch/PetLootMod.cs](petloot-patch/PetLootMod.cs)，适用于 Pet Loot **1.4.3**，只改了这一处。
+
+1. 在 Waypoint 里安装 **Pet Loot** 和 **Auto Stash**，两个都打开。
+2. 打开 [PetLootMod.cs](petloot-patch/PetLootMod.cs)，点代码右上角的下载按钮（Download raw file）。
+3. 打开 LocalExile 文件夹里的 `Mods\Binaries\petloot\`，先把原来的 `PetLootMod.cs` 备份到别的文件夹（不要留在同一个文件夹里，两份会让模组报错），再用下载的文件覆盖它。
+4. 服务器开着的话一秒内自动重新加载，没开就下次启动时生效。游戏里输入 `/mod`，`petloot` 没有报错就是装好了。
+5. 在 Pet Loot 的设置里选宠物捡什么。默认只捡金币和常用通货；其他的要打开 **All stackable currency**（所有可堆叠通货）、**Stackable divination cards**（命运卡）、
+   **Stackable map fragments**（地图碎片）。如果你的角色已经出现在 **Character profiles** 里，要改的是那一条里的开关。
+
+**还原：** 把备份放回去，或在 Waypoint 里重装 Pet Loot。
+
+**Pet Loot 更新后** 文件会被换回原版，需要重做第 3 步。如果新版本不是 1.4.3，不要用这个文件覆盖，请按上面英文部分的两段代码手动改新的 `PetLootMod.cs`。
 
 ## License
 
-[GPL-2.0](LICENSE), the same as LocalExile. Not affiliated with or endorsed by Grinding Gear Games.
+[GPL-2.0](LICENSE), the same as LocalExile. `petloot-patch/` is a modified copy of Pet Loot by zj1022 and stays under
+[Apache-2.0](petloot-patch/LICENSE). Not affiliated with or endorsed by Grinding Gear Games.
