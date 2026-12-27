@@ -83,8 +83,8 @@ and make it
 
 ## Known limits
 
-- **Testing so far:** checked offline against the 0.10.0-beta server code with a test save. Please report anything odd in
-  Issues.
+- **Testing so far:** used in real play on 0.10.0-beta by one player, with items picked up by hand and by a pet.
+  Please report anything odd in Issues.
 
 ## Build
 
@@ -109,7 +109,7 @@ This writes `dist/autostash-<version>.zip`.
 - **安装：** 在 Waypoint 的 Browse 里安装，或从 Releases 下载 zip，解压后用 Waypoint 安装该文件夹。装完重启游戏。
 - **设置：** 在 Waypoint 的模组设置页，也可以用上表的 `/autostash` 命令。`/autostash test` 会显示几个示例图标，不会增加物品。
 - **宠物拾取：** 宠物捡的东西默认留在背包，要进仓库请看下面的安装方法。
-- **测试情况：** 目前只用测试存档对着 0.10.0-beta 的服务器代码离线测过，有问题请提 Issue。
+- **测试情况：** 已由一名玩家在 0.10.0-beta 的真实游戏中使用过，手动拾取和宠物拾取都试过。有问题请提 Issue。
 
 ### 宠物捡的东西也进仓库
 
